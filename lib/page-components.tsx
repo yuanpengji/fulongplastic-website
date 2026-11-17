@@ -8,7 +8,9 @@ import { ProductCard } from "@/components/ProductCard";
 import { ProductImagePlaceholder } from "@/components/ProductImagePlaceholder";
 import { SpecTable } from "@/components/SpecTable";
 import { StructuredData } from "@/components/StructuredData";
+import { VideoGallery } from "@/components/VideoGallery";
 import { localizeSpecPlaceholder } from "@/lib/spec-value-i18n";
+import { getPublishedVideos, videoCopy, videosPath } from "@/lib/videos";
 import {
   applicationGallery,
   articles,
@@ -427,6 +429,22 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <section className="section border-t border-line bg-[#0b0d10]">
+        <div className="container">
+          <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+              <span className="eyebrow">{locale === "zh" ? videoCopy.zh.pageTitle : "INSIDE FULONG PLASTIC"}</span>
+              <h2 className="mt-3 text-4xl font-bold">{videoCopy[locale].latestTitle}</h2>
+              <p className="mt-3 max-w-2xl text-steel">{videoCopy[locale].latestDescription}</p>
+            </div>
+            <Link href={localizePath(videosPath, locale)} className="btn shrink-0">{videoCopy[locale].viewAll}</Link>
+          </div>
+          <div className="mt-8">
+            <VideoGallery locale={locale} videos={getPublishedVideos().slice(0, 3)} />
+          </div>
+        </div>
+      </section>
+
       <section className="section border-y border-line bg-[#0b0d10]">
         <div className="container">
           <span className="eyebrow">{t.nav.knowledge}</span>
@@ -657,6 +675,20 @@ export function ApplicationsPage({ locale }: { locale: Locale }) {
         </div>
       </section>
       <ContactBlock locale={locale} />
+    </Shell>
+  );
+}
+
+export function VideosPage({ locale }: { locale: Locale }) {
+  const copy = videoCopy[locale];
+  return (
+    <Shell locale={locale} path={videosPath}>
+      <PageHero eyebrow={copy.pageName} title={copy.pageTitle} description={copy.pageDescription} />
+      <section className="section">
+        <div className="container">
+          <VideoGallery locale={locale} videos={getPublishedVideos()} filterable />
+        </div>
+      </section>
     </Shell>
   );
 }

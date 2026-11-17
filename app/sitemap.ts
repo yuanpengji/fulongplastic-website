@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { articles, localizePath, normalizePath, productCategories, productPath, products, siteUrl } from "@/lib/content";
+import { videosPath } from "@/lib/videos";
 
 const lastModified = new Date("2026-06-16T00:00:00.000Z");
 
@@ -15,7 +16,7 @@ function toSitemapEntry(path: string): MetadataRoute.Sitemap[number] {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["/", "/products", "/applications", "/knowledge-base", "/about", "/contact"];
+  const staticPaths = ["/", "/products", "/applications", "/knowledge-base", "/about", "/contact", videosPath];
   const categoryPaths = productCategories.map((category) => `/products/${category.slug}`);
   const knowledgePaths = ["product-encyclopedia", "tissue-culture-knowledge", "faq", "industry-news-insights"].map(
     (category) => `/knowledge-base/${category}`
