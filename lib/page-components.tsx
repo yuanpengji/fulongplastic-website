@@ -10,7 +10,7 @@ import { SpecTable } from "@/components/SpecTable";
 import { StructuredData } from "@/components/StructuredData";
 import { VideoGallery } from "@/components/VideoGallery";
 import { localizeSpecPlaceholder } from "@/lib/spec-value-i18n";
-import { getPublishedVideos, videoCopy, videosPath } from "@/lib/videos";
+import { getHomeFeaturedVideos, getPublishedVideos, videoCopy, videosPath } from "@/lib/videos";
 import {
   applicationGallery,
   articles,
@@ -440,7 +440,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <Link href={localizePath(videosPath, locale)} className="btn shrink-0">{videoCopy[locale].viewAll}</Link>
           </div>
           <div className="mt-8">
-            <VideoGallery locale={locale} videos={getPublishedVideos().slice(0, 3)} />
+            <VideoGallery locale={locale} videos={getHomeFeaturedVideos()} />
           </div>
         </div>
       </section>

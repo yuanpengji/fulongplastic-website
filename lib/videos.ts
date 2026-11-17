@@ -85,8 +85,78 @@ const videos: SiteVideo[] = [
       title: "Fulong Plastic at a Tissue Culture Industry Event",
       description: "See the culture bottles, culture boxes, and accessories on display at the Fulong Plastic booth."
     }
+  },
+  {
+    id: "product-shipment",
+    fileName: "product-shipment.mp4",
+    videoPath: "/videos/product-shipment.mp4",
+    coverPath: "/videos/covers/product-shipment.jpg",
+    category: "manufacturing",
+    publishedOn: "2026-11-17",
+    orientation: "portrait",
+    status: "published",
+    duration: "0:18",
+    zh: {
+      title: "富龙塑业｜产品装车发货",
+      description: "记录富龙塑业将已包装的货品装车、准备发运的现场。"
+    },
+    en: {
+      title: "Loading a Product Shipment at Fulong Plastic",
+      description: "See packed goods being loaded onto a truck for shipment from Fulong Plastic."
+    }
+  },
+  {
+    id: "plant-tissue-culture-symposium",
+    fileName: "plant-tissue-culture-symposium.mp4",
+    videoPath: "/videos/plant-tissue-culture-symposium.mp4",
+    coverPath: "/videos/covers/plant-tissue-culture-symposium.jpg",
+    category: "exhibitions",
+    publishedOn: "2026-11-17",
+    orientation: "landscape",
+    status: "published",
+    duration: "0:44",
+    zh: {
+      title: "富龙塑业｜第十二届全国植物组培研讨会现场",
+      description: "第十二届全国植物组培、脱毒快繁及工厂化种苗生产技术学术研讨会现场，以及富龙塑业展示的组培容器和配套耗材。"
+    },
+    en: {
+      title: "Fulong Plastic at the 12th National Plant Tissue Culture Symposium",
+      description: "A look at the symposium and Fulong Plastic's display of tissue culture containers and accessories."
+    }
+  },
+  {
+    id: "tissue-culture-cup-demonstration",
+    fileName: "tissue-culture-cup-demonstration.mp4",
+    videoPath: "/videos/tissue-culture-cup-demonstration.mp4",
+    coverPath: "/videos/covers/tissue-culture-cup-demonstration.jpg",
+    category: "product-demonstrations",
+    publishedOn: "2026-11-17",
+    orientation: "landscape",
+    status: "published",
+    duration: "0:34",
+    zh: {
+      title: "透明组培杯外观展示",
+      description: "手持展示透明组培杯的杯口、侧壁和杯底，画面也记录了成箱摆放的杯体。"
+    },
+    en: {
+      title: "A Closer Look at a Clear Tissue Culture Cup",
+      description: "A handheld look at the rim, sidewall, and base of a clear tissue culture cup, with boxed cups in view."
+    }
   }
 ];
+
+const homeFeaturedVideoIds = [
+  "nanchang-exhibition",
+  "tissue-culture-container-close-up",
+  "product-shipment"
+] as const;
+
+export function getHomeFeaturedVideos() {
+  return homeFeaturedVideoIds.slice(0, 3).flatMap((id) => {
+    const video = videos.find((entry) => entry.id === id && entry.status === "published");
+    return video ? [video] : [];
+  });
+}
 
 export function getPublishedVideos() {
   return videos
