@@ -28,7 +28,65 @@ export type SiteVideo = {
   relatedProducts?: string[];
 };
 
-const videos: SiteVideo[] = [];
+const videos: SiteVideo[] = [
+  {
+    id: "nanchang-exhibition",
+    fileName: "nanchang-exhibition.mp4",
+    videoPath: "/videos/nanchang-exhibition.mp4",
+    coverPath: "/videos/covers/nanchang-exhibition.jpg",
+    category: "exhibitions",
+    publishedOn: "2026-11-17",
+    orientation: "landscape",
+    status: "published",
+    duration: "0:51",
+    zh: {
+      title: "富龙塑业｜江西南昌展会现场",
+      description: "记录富龙塑业在江西南昌展会现场展示的组培容器、培养袋及配套产品。"
+    },
+    en: {
+      title: "Fulong Plastic at an Exhibition in Nanchang, China",
+      description: "A look at the tissue culture containers, culture bags, and accessories Fulong Plastic displayed in Nanchang."
+    }
+  },
+  {
+    id: "tissue-culture-container-close-up",
+    fileName: "tissue-culture-container-close-up.mp4",
+    videoPath: "/videos/tissue-culture-container-close-up.mp4",
+    coverPath: "/videos/covers/tissue-culture-container-close-up.jpg",
+    category: "manufacturing",
+    publishedOn: "2026-11-17",
+    orientation: "portrait",
+    status: "published",
+    duration: "0:19",
+    zh: {
+      title: "组培容器实物近拍",
+      description: "通过手持近拍，展示一款透明组培容器的瓶身、螺纹瓶口和底部。"
+    },
+    en: {
+      title: "A Closer Look at a Tissue Culture Container",
+      description: "A handheld close-up shows the body, threaded neck, and base of a clear tissue culture container."
+    }
+  },
+  {
+    id: "tissue-culture-industry-event",
+    fileName: "tissue-culture-industry-event.mp4",
+    videoPath: "/videos/tissue-culture-industry-event.mp4",
+    coverPath: "/videos/covers/tissue-culture-industry-event.jpg",
+    category: "exhibitions",
+    publishedOn: "2026-11-17",
+    orientation: "landscape",
+    status: "published",
+    duration: "0:24",
+    zh: {
+      title: "富龙塑业｜组培行业展会现场",
+      description: "走近组培行业活动现场，看看富龙塑业展台上的培养瓶、培养盒和配套耗材。"
+    },
+    en: {
+      title: "Fulong Plastic at a Tissue Culture Industry Event",
+      description: "See the culture bottles, culture boxes, and accessories on display at the Fulong Plastic booth."
+    }
+  }
+];
 
 export function getPublishedVideos() {
   return videos
