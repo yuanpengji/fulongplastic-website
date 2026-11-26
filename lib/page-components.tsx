@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactBlock } from "@/components/ContactBlock";
+import { CatalogDownload } from "@/components/CatalogDownload";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ProductCard } from "@/components/ProductCard";
@@ -381,6 +382,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </Link>
             ))}
           </div>
+          <CatalogDownload locale={locale} compact />
         </div>
       </section>
 
@@ -478,6 +480,11 @@ export function ProductsPage({ locale }: { locale: Locale }) {
             : "Our product portfolio includes PC tissue culture products, PP tissue culture products, accessories, and specialty cultivation equipment, providing complete solutions for plant tissue culture, propagation, and laboratory applications."
         }
       />
+      <section id="product-catalog" className="section-tight border-b border-line bg-[#0b0d10]">
+        <div className="container">
+          <CatalogDownload locale={locale} />
+        </div>
+      </section>
       <section className="section">
         <div className="container grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           {productCategories.map((category) => (

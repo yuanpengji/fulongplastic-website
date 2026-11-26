@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MarketplaceLink, SocialLinks } from "@/components/SocialLinks";
+import { productCatalog } from "@/lib/catalog";
 import { company, knowledgeCategories, Locale, localizePath, productCategories, text } from "@/lib/content";
 
 export function Footer({ locale }: { locale: Locale }) {
@@ -42,6 +43,9 @@ export function Footer({ locale }: { locale: Locale }) {
                 {category[locale].name}
               </Link>
             ))}
+            <a href={productCatalog.href} download={productCatalog.fileName} type="application/pdf" className="hover:text-mint">
+              {productCatalog[locale].footer}
+            </a>
           </div>
         </div>
         <div>
