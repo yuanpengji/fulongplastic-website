@@ -252,12 +252,13 @@ function SpecCardGrid({ group, locale }: { group: ReturnType<typeof getSpecGroup
           <article key={card.id} className="overflow-hidden rounded-lg border border-line bg-panel">
             <div className="aspect-square overflow-hidden">
               {card.image ? (
-                <Image src={card.image} alt={card.name?.[locale] ?? group[locale].name} width={600} height={600} className="h-full w-full object-cover" />
+                <Image src={card.image} alt={card.name?.[locale] ?? group[locale].name} width={600} height={600} className={`h-full w-full ${card.imageFit === "contain" ? "object-contain" : "object-cover"}`} />
               ) : <ProductImagePlaceholder locale={locale} />}
             </div>
-            {card.name || Object.keys(card.fields).length ? (
+            {card.name || card.description || Object.keys(card.fields).length ? (
               <div className="grid gap-2 p-4 text-sm">
                 {card.name ? <h3 className="font-semibold text-slate-100">{card.name[locale]}</h3> : null}
+                {card.description ? <p className="text-steel">{card.description[locale]}</p> : null}
                 {Object.keys(card.fields).length ? (
                   <dl className="grid gap-2">
                     {getSpecFieldOrder(card.fields)

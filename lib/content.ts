@@ -713,15 +713,15 @@ export const products: Product[] = [
     related: ["pp-culture-boxes", "culture-lids", "sealing-film"],
     zh: {
       name: "无糖透气培养盒",
-      description: "富龙塑业无糖透气培养盒采用主动换气设计，可外接换气泵、二氧化碳监测器及调节阀使用。产品采用四角出气、中央进气结构，并结合防菌膜与过滤器双重保护，实现空气流通同时有效阻隔污染源，提高培养稳定性和成活率。本产品拥有自主专利技术，适用于无糖培养及特殊培养环境应用。",
-      features: ["主动换气设计", "可外接换气泵、二氧化碳监测器及调节阀", "防菌膜与过滤器双重保护", "自主专利技术"],
+      description: "富龙塑业无糖透气培养盒采用主动换气设计，套装配有换气泵，可连接二氧化碳监测器及调节阀使用。产品采用四角出气、中央进气结构，并结合防菌膜与过滤器双重保护，实现空气流通同时有效阻隔污染源，提高培养稳定性和成活率。本产品拥有自主专利技术，适用于无糖培养及特殊培养环境应用。\n\n套装组成：每套包含8个无糖透气培养盒，并配有换气泵、皮管、阀门及缠绕卷膜。",
+      features: ["主动换气设计", "套装含换气泵，可连接二氧化碳监测器及调节阀", "防菌膜与过滤器双重保护", "自主专利技术"],
       seoTitle: "无糖透气培养盒 | 富龙塑业",
       metaDescription: "富龙塑业无糖透气培养盒采用主动换气设计，可外接换气泵、二氧化碳监测器及调节阀，适用于无糖培养及特殊培养环境。"
     },
     en: {
       name: "Sterile Ventilated Tissue Culture Box",
-      description: "The Sugar-Free Ventilated Culture Box features an active ventilation system and can be connected to air pumps, CO₂ monitors, and airflow control valves. Its four-corner exhaust and central intake design, combined with dual protection from filtration and antimicrobial membranes, improves cultivation stability and survival rates. This product is protected by proprietary patented technology.",
-      features: ["Active ventilation system", "Compatible with air pumps, CO₂ monitors, and airflow control valves", "Dual filtration and antimicrobial membrane protection", "Proprietary patented technology"],
+      description: "The Sugar-Free Ventilated Culture Box features an active ventilation system with an included air pump and can be connected to CO₂ monitors and airflow control valves. Its four-corner exhaust and central intake design, combined with dual protection from filtration and antimicrobial membranes, improves cultivation stability and survival rates. This product is protected by proprietary patented technology.\n\nSet Contents: Each set includes 8 sugar-free ventilated culture boxes, an air pump, air tubing, an airflow control valve, and a roll of sealing film.",
+      features: ["Active ventilation system", "Includes an air pump; compatible with CO₂ monitors and airflow control valves", "Dual filtration and antimicrobial membrane protection", "Proprietary patented technology"],
       seoTitle: "Sterile Ventilated Tissue Culture Box | Fulong Plastic",
       metaDescription: "The Sugar-Free Ventilated Culture Box features active ventilation, air pump and CO₂ monitor compatibility, dual protection, and proprietary patented technology."
     }
@@ -733,7 +733,9 @@ type FieldKey = keyof (typeof text)["zh"]["fields"];
 export type SpecCard = {
   id: string;
   image?: string;
+  imageFit?: "cover" | "contain";
   name?: { zh: string; en: string };
+  description?: { zh: string; en: string };
   imageFileName?: string;
   sourceName?: string;
   remark?: string;
@@ -1001,10 +1003,18 @@ export const productSpecGroups: ProductSpecGroup[] = [
     category: "featured",
     slug: "sugar-free-ventilated-culture-box",
     image: sugarFreeImage,
-    zh: { name: "无糖透气培养盒", description: "可配套换气泵、CO₂监测器、调节阀等设备使用。" },
-    en: { name: "Sterile Ventilated Tissue Culture Box", description: "Compatible with air pumps, CO₂ monitors and flow control valves." },
+    zh: { name: "无糖透气培养盒", description: "每套包含8个无糖透气培养盒，并配有换气泵、皮管、阀门及缠绕卷膜。" },
+    en: { name: "Sterile Ventilated Tissue Culture Box", description: "Each set includes 8 sugar-free ventilated culture boxes, an air pump, air tubing, an airflow control valve, and a roll of sealing film." },
     cards: [
-      { id: "sugar-free-ventilated-culture-box-1", image: sugarFreeImage, imageFileName: "vented-culture-box.jpg", sourceName: "无糖透气培养盒", remark: "可配套换气泵、CO2监测器、调节阀等", fields: { productCode: "PP-BOX-VENT-240195170", capacity: "/", length: "240mm", width: "195mm", height: "170mm", material: "PP" } },
+      { id: "sugar-free-ventilated-culture-box-1", image: sugarFreeImage, imageFileName: "vented-culture-box.jpg", sourceName: "无糖透气培养盒", remark: "套装含换气泵、皮管、阀门及缠绕卷膜", fields: { productCode: "PP-BOX-VENT-240195170", capacity: "/", length: "240mm", width: "195mm", height: "170mm", material: "PP" } },
+      {
+        id: "sugar-free-ventilated-culture-box-accessories",
+        name: { zh: "换气系统配件", en: "Air-Exchange System Accessories" },
+        image: "/products/ventilated-culture-box-accessories.png",
+        imageFit: "contain",
+        description: { zh: "换气泵、皮管、阀门、缠绕卷膜", en: "Air Pump, Air Tubing, Airflow Control Valve, Sealing Film Roll" },
+        fields: {}
+      }
     ]
   },
 ];
