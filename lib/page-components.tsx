@@ -10,6 +10,7 @@ import { ProductImagePlaceholder } from "@/components/ProductImagePlaceholder";
 import { SpecTable } from "@/components/SpecTable";
 import { StructuredData } from "@/components/StructuredData";
 import { VideoGallery } from "@/components/VideoGallery";
+import { productCatalog } from "@/lib/catalog";
 import { localizeSpecPlaceholder } from "@/lib/spec-value-i18n";
 import { getHomeFeaturedVideos, getPublishedVideos, videoCopy, videosPath } from "@/lib/videos";
 import {
@@ -337,6 +338,9 @@ export function HomePage({ locale }: { locale: Locale }) {
               <Link href={localizePath("/contact/", locale)} className="btn">
                 {t.actions.requestQuote}
               </Link>
+              <a href={productCatalog.href} download={productCatalog.fileName} type="application/pdf" className="btn">
+                {locale === "zh" ? "下载目录" : "Download Catalog"}
+              </a>
             </div>
           </div>
           <div className="relative hidden h-[500px] w-full md:block lg:h-[560px]">
@@ -382,7 +386,6 @@ export function HomePage({ locale }: { locale: Locale }) {
               </Link>
             ))}
           </div>
-          <CatalogDownload locale={locale} compact />
         </div>
       </section>
 
