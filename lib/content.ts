@@ -213,6 +213,66 @@ export const applications = [
 
 export const applicationGallery = [
   {
+    image: "/applications/application-01.jpg",
+    zh: "实验室规模化组培生产",
+    en: "Laboratory Tissue Culture Production",
+    alt: { zh: "实验室规模化组培生产", en: "Laboratory Tissue Culture Production" }
+  },
+  {
+    image: "/applications/application-02.jpg",
+    zh: "客户大批量育苗应用",
+    en: "Large-Scale Commercial Propagation",
+    alt: { zh: "客户大批量育苗应用", en: "Large-Scale Commercial Propagation" }
+  },
+  {
+    image: "/applications/application-03.jpg",
+    zh: "透气封口膜应用效果",
+    en: "Tissue Culture Sealing Film Performance",
+    alt: { zh: "透气封口膜应用效果", en: "Tissue Culture Sealing Film Performance" }
+  },
+  {
+    image: "/applications/application-04.jpg",
+    zh: "PP组培盒实际应用",
+    en: "Disposable PP Culture Boxes with Sealing Film",
+    alt: { zh: "PP组培盒实际应用", en: "Disposable PP Culture Boxes with Sealing Film" }
+  },
+  {
+    image: "/applications/application-05.jpg",
+    zh: "自立组培袋育苗应用",
+    en: "Self-Standing Culture Bag Application",
+    alt: { zh: "自立组培袋育苗应用", en: "Self-Standing Culture Bag Application" }
+  },
+  {
+    image: "/applications/application-06.jpg",
+    zh: "透气组培袋生产效果",
+    en: "Ventilated Culture Bag Production",
+    alt: { zh: "透气组培袋生产效果", en: "Ventilated Culture Bag Production" }
+  },
+  {
+    image: "/applications/application-07.webp",
+    zh: "PP组培桶生产应用",
+    en: "PP Culture Containers in Use",
+    alt: { zh: "PP组培桶生产应用", en: "PP Culture Containers in Use" }
+  },
+  {
+    image: "/applications/application-08.jpg",
+    zh: "组培袋规模化培养",
+    en: "Large-Scale Culture Bag Cultivation",
+    alt: { zh: "组培袋规模化培养", en: "Large-Scale Culture Bag Cultivation" }
+  },
+  {
+    image: "/applications/application-09.webp",
+    zh: "热封组培袋应用效果",
+    en: "Heat-Seal Culture Bag Application",
+    alt: { zh: "热封组培袋应用效果", en: "Heat-Seal Culture Bag Application" }
+  },
+  {
+    image: "/applications/application-10.jpg",
+    zh: "组培瓶规模化生产",
+    en: "Mass Production with Culture Bottles",
+    alt: { zh: "组培瓶规模化生产", en: "Mass Production with Culture Bottles" }
+  },
+  {
     image: "/applications/vent-filter-application.webp",
     zh: "透气膜应用展示",
     en: "Vent Filter Application",
