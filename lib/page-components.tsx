@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ApplicationsCarousel } from "@/components/ApplicationsCarousel";
 import { ContactBlock } from "@/components/ContactBlock";
 import { CatalogDownload } from "@/components/CatalogDownload";
 import { Footer } from "@/components/Footer";
@@ -393,48 +394,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <div className="container">
           <span className="eyebrow">{locale === "zh" ? "应用" : "Applications"}</span>
           <h2 className="mt-3 text-4xl font-bold">{locale === "zh" ? "应用场景展示" : "Application Scenarios"}</h2>
-          <div data-applications-carousel className="group relative mt-8 overflow-hidden rounded-lg border border-line bg-black">
-            <div data-applications-track className="flex transition-transform duration-500 ease-out">
-              {applicationGallery.map((item) => (
-                <figure key={item.image} className="flex h-[300px] w-full shrink-0 flex-col md:h-[380px] lg:h-[460px]">
-                  <div className="relative min-h-0 flex-1">
-                    <Image src={item.image} alt={item.alt[locale]} fill className="object-contain" sizes="100vw" />
-                  </div>
-                  <figcaption className="shrink-0 px-4 py-3 text-center text-sm font-semibold text-slate-100">{item[locale]}</figcaption>
-                </figure>
-              ))}
-            </div>
-            <button type="button" data-applications-prev aria-label={locale === "zh" ? "上一张" : "Previous"} className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-black/70 text-2xl text-slate-100">
-              ‹
-            </button>
-            <button type="button" data-applications-next aria-label={locale === "zh" ? "下一张" : "Next"} className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-black/70 text-2xl text-slate-100">
-              ›
-            </button>
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `
-(() => {
-  const carousel = document.currentScript?.closest("[data-applications-carousel]");
-  if (!carousel || carousel.dataset.ready === "true") return;
-  carousel.dataset.ready = "true";
-  const track = carousel.querySelector("[data-applications-track]");
-  const slides = track ? Array.from(track.children) : [];
-  if (!track || slides.length < 2) return;
-  let index = 0;
-  const show = (nextIndex) => {
-    index = (nextIndex + slides.length) % slides.length;
-    track.style.transform = "translateX(" + (-index * 100) + "%)";
-  };
-  const next = () => show(index + 1);
-  const previous = () => show(index - 1);
-  carousel.querySelector("[data-applications-next]")?.addEventListener("click", next);
-  carousel.querySelector("[data-applications-prev]")?.addEventListener("click", previous);
-  window.setInterval(next, 8000);
-})();
-                `
-              }}
-            />
-          </div>
+          <ApplicationsCarousel items={applicationGallery} locale={locale} />
         </div>
       </section>
 
