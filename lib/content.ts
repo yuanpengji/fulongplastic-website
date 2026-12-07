@@ -213,54 +213,58 @@ export const applications = [
 
 export const applicationGallery = [
   {
-    image: "/applications/application-01.jpg",
-    zh: "实验室规模化组培生产",
-    en: "Laboratory Tissue Culture Production"
+    image: "/applications/vent-filter-application.webp",
+    zh: "透气膜应用展示",
+    en: "Vent Filter Application",
+    alt: { zh: "手持组培容器盖，中央可见圆形透气膜", en: "Handheld tissue culture container lid with a circular vent filter at the center" }
   },
   {
-    image: "/applications/application-02.jpg",
-    zh: "客户大批量育苗应用",
-    en: "Large-Scale Commercial Propagation"
+    image: "/applications/tissue-culture-container-display.webp",
+    zh: "组培容器集中展示",
+    en: "Tissue Culture Container Display",
+    alt: { zh: "展台上集中摆放的多只组培容器", en: "Multiple tissue culture containers arranged together on a display table" }
   },
   {
-    image: "/applications/application-03.jpg",
-    zh: "透气封口膜应用效果",
-    en: "Tissue Culture Sealing Film Performance"
+    image: "/applications/plantlet-root-development.webp",
+    zh: "组培苗根系展示",
+    en: "Plantlet Root Development",
+    alt: { zh: "透明组培容器底部可见组培苗根系", en: "Plantlet roots visible through the base of a clear tissue culture container" }
   },
   {
-    image: "/applications/application-04.jpg",
-    zh: "PP组培盒实际应用",
-    en: "Disposable PP Culture Boxes with Sealing Film"
+    image: "/applications/tissue-culture-container-application.webp",
+    zh: "组培容器应用展示",
+    en: "Tissue Culture Container Application",
+    alt: { zh: "透明组培容器内的组培苗与培养基", en: "Plantlets and culture medium inside a clear tissue culture container" }
   },
   {
-    image: "/applications/application-05.jpg",
-    zh: "自立组培袋育苗应用",
-    en: "Self-Standing Culture Bag Application"
+    image: "/applications/tissue-culture-container-sealing.webp",
+    zh: "组培容器封口展示",
+    en: "Tissue Culture Container Sealing",
+    alt: { zh: "使用封口膜包覆的组培容器展示", en: "Tissue culture containers wrapped with sealing film" }
   },
   {
-    image: "/applications/application-06.jpg",
-    zh: "透气组培袋生产效果",
-    en: "Ventilated Culture Bag Production"
+    image: "/applications/plant-tissue-culture-display.webp",
+    zh: "组培苗培养展示",
+    en: "Plant Tissue Culture Display",
+    alt: { zh: "带盖透明组培容器中的组培苗", en: "Plantlets growing in clear tissue culture containers with lids" }
   },
   {
-    image: "/applications/application-07.webp",
-    zh: "PP组培桶生产应用",
-    en: "PP Culture Containers in Use"
+    image: "/applications/exhibition-discussions.webp",
+    zh: "展会交流现场",
+    en: "Exhibition Discussions",
+    alt: { zh: "展会现场，富龙塑业展位内的产品展示与交流", en: "Product displays and discussions at the Fulong Plastic exhibition booth" }
   },
   {
-    image: "/applications/application-08.jpg",
-    zh: "组培袋规模化培养",
-    en: "Large-Scale Culture Bag Cultivation"
+    image: "/applications/industry-event.webp",
+    zh: "行业展会现场",
+    en: "Industry Event",
+    alt: { zh: "行业展会中富龙塑业展位与参观者", en: "The Fulong Plastic booth and visitors at an industry event" }
   },
   {
-    image: "/applications/application-09.webp",
-    zh: "热封组培袋应用效果",
-    en: "Heat-Seal Culture Bag Application"
-  },
-  {
-    image: "/applications/application-10.jpg",
-    zh: "组培瓶规模化生产",
-    en: "Mass Production with Culture Bottles"
+    image: "/applications/8th-sweet-potato-conference.webp",
+    zh: "第八届甘薯大会现场",
+    en: "8th Sweet Potato Conference",
+    alt: { zh: "第八届甘薯大会展厅内的展位与参观人群", en: "Exhibition booths and visitors at the 8th Sweet Potato Conference" }
   }
 ];
 

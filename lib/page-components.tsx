@@ -396,9 +396,12 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div data-applications-carousel className="group relative mt-8 overflow-hidden rounded-lg border border-line bg-black">
             <div data-applications-track className="flex transition-transform duration-500 ease-out">
               {applicationGallery.map((item) => (
-                <div key={item.image} className="relative h-[300px] w-full shrink-0 md:h-[380px] lg:h-[460px]">
-                  <Image src={item.image} alt={item[locale]} fill className="object-contain" sizes="100vw" />
-                </div>
+                <figure key={item.image} className="flex h-[300px] w-full shrink-0 flex-col md:h-[380px] lg:h-[460px]">
+                  <div className="relative min-h-0 flex-1">
+                    <Image src={item.image} alt={item.alt[locale]} fill className="object-contain" sizes="100vw" />
+                  </div>
+                  <figcaption className="shrink-0 px-4 py-3 text-center text-sm font-semibold text-slate-100">{item[locale]}</figcaption>
+                </figure>
               ))}
             </div>
             <button type="button" data-applications-prev aria-label={locale === "zh" ? "上一张" : "Previous"} className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-black/70 text-2xl text-slate-100">
@@ -678,7 +681,7 @@ export function ApplicationsPage({ locale }: { locale: Locale }) {
           {applicationGallery.map((item) => (
             <div key={item.image} className="panel overflow-hidden">
               <div className="relative aspect-square">
-                <Image src={item.image} alt={item[locale]} fill className="object-cover" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 100vw" />
+                <Image src={item.image} alt={item.alt[locale]} fill className="bg-black object-contain" sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 100vw" />
               </div>
               <h2 className="p-6 text-center text-xl font-bold">{item[locale]}</h2>
             </div>
