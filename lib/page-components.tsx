@@ -390,14 +390,6 @@ export function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <span className="eyebrow">{locale === "zh" ? "应用" : "Applications"}</span>
-          <h2 className="mt-3 text-4xl font-bold">{locale === "zh" ? "应用场景展示" : "Application Scenarios"}</h2>
-          <ApplicationsCarousel items={applicationGallery} locale={locale} />
-        </div>
-      </section>
-
       <section className="section border-t border-line bg-[#0b0d10]">
         <div className="container">
           <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
@@ -411,6 +403,14 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="mt-8">
             <VideoGallery locale={locale} videos={getHomeFeaturedVideos()} />
           </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <span className="eyebrow">{locale === "zh" ? "应用" : "Applications"}</span>
+          <h2 className="mt-3 text-4xl font-bold">{locale === "zh" ? "应用场景展示" : "Application Scenarios"}</h2>
+          <ApplicationsCarousel items={applicationGallery} locale={locale} />
         </div>
       </section>
 
