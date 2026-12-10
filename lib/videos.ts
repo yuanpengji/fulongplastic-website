@@ -30,6 +30,25 @@ export type SiteVideo = {
 
 const videos: SiteVideo[] = [
   {
+    id: "custom-tissue-culture-bottle-185x96mm",
+    fileName: "custom-tissue-culture-bottle-185x96mm.mp4",
+    videoPath: "/videos/custom-tissue-culture-bottle-185x96mm.mp4",
+    coverPath: "/videos/covers/custom-tissue-culture-bottle-185x96mm.webp",
+    category: "product-demonstrations",
+    publishedOn: "2026-12-10",
+    orientation: "landscape",
+    status: "published",
+    duration: "0:23",
+    zh: {
+      title: "185×96mm 客户定制组培瓶实拍",
+      description: "展示富龙塑业185×96mm客户定制组培瓶的实际产品外观。"
+    },
+    en: {
+      title: "185 × 96 mm Custom Tissue Culture Bottle",
+      description: "A real-world look at a custom 185 × 96 mm tissue culture bottle manufactured by Fulong Plastic."
+    }
+  },
+  {
     id: "nanchang-exhibition",
     fileName: "nanchang-exhibition.mp4",
     videoPath: "/videos/nanchang-exhibition.mp4",
@@ -146,6 +165,7 @@ const videos: SiteVideo[] = [
 ];
 
 const homeFeaturedVideoIds = [
+  "custom-tissue-culture-bottle-185x96mm",
   "nanchang-exhibition",
   "tissue-culture-container-close-up",
   "product-shipment"
